@@ -1,0 +1,14 @@
+{
+  "Author": "Aspher0",
+  "Name": "Nameplate Control",
+  "Punchline": "Toggle nameplates and target indicators.",
+  "IconUrl": "https://raw.githubusercontent.com/Aspher0/NameplateControl/main/Data/icon.png",
+  "Description": "Bind commands and shortcuts to nameplates, the target ring and the target arrow.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "ui",
+    "nameplates",
+    "target",
+    "hotkeys"
+  ]
+}

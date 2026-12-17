@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup Condition="'$(NameplateDependencyRoot)' != ''">
+    <OutputPath>$(NameplateDependencyRoot)/bin/$(MSBuildProjectName)/$(Configuration)/$(TargetFramework)/</OutputPath>
+    <IntermediateOutputPath>$(NameplateDependencyRoot)/obj/$(MSBuildProjectName)/$(Configuration)/$(TargetFramework)/</IntermediateOutputPath>
+  </PropertyGroup>
+  <Target Name="BuildScopedDependenciesInVisualStudio"
+          BeforeTargets="ResolveProjectReferences"
+          Condition="'$(NameplateDependencyRoot)' == '' and '$(BuildingInsideVisualStudio)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <MSBuild Projects="@(ProjectReference)"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);Platform=$(Platform);BuildingInsideVisualStudio=false;BuildProjectReferences=true" />
+  </Target>
+</Project>

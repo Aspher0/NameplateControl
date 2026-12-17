@@ -1,0 +1,17 @@
+<Solution>
+  <Project Path="NameplateControl/NameplateControl.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="NameplateControl.Tests/NameplateControl.Tests.csproj" />
+  <Folder Name="/NoireLib/">
+    <Project Path="../NoireLib/NoireLib/NoireLib.csproj">
+      <Platform Project="x64" />
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
+    <Project Path="../NoireLib/NoireLib.Client/NoireLib.Client.csproj" />
+    <Project Path="../NoireLib/NoireLib.SourceGenerators/NoireLib.SourceGenerators.csproj">
+      <Platform Project="x64" />
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
+  </Folder>
+</Solution>

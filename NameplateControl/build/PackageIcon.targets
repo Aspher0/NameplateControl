@@ -1,0 +1,54 @@
+<Project>
+  <UsingTask TaskName="AddNameplateControlPackageIcon"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ZipPath ParameterType="System.String" Required="true" />
+      <IconPath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        const string entryName = "images/icon.png";
+        string temporary = ZipPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            File.Copy(ZipPath, temporary);
+            using (var archiveFile = File.Open(temporary, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            using (var archive = new ZipArchive(archiveFile, ZipArchiveMode.Update))
+            {
+                for (int i = archive.Entries.Count - 1; i >= 0; --i)
+                {
+                    if (string.Equals(archive.Entries[i].FullName.Replace('\\', '/'), entryName, StringComparison.OrdinalIgnoreCase))
+                        archive.Entries[i].Delete();
+                }
+
+                using (var source = File.OpenRead(IconPath))
+                using (var destination = archive.CreateEntry(entryName, CompressionLevel.Optimal).Open())
+                    source.CopyTo(destination);
+            }
+            File.Replace(temporary, ZipPath, null);
+        }
+        catch (Exception ex)
+        {
+            Log.LogErrorFromException(ex, false);
+            return false;
+        }
+        finally
+        {
+            if (File.Exists(temporary))
+                File.Delete(temporary);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <!-- DalamudPackager keeps artwork beside latest.zip. -->
+  <Target Name="IncludePluginIcon"
+          AfterTargets="DefaultDalamudPackagerRelease"
+          Condition="'$(Configuration)' == 'Release' and '$(Use_DalamudPackager)' == 'true'">
+    <AddNameplateControlPackageIcon ZipPath="$(TargetDir)$(AssemblyName)/latest.zip"
+                                   IconPath="$(TargetDir)images/icon.png" />
+  </Target>
+</Project>
