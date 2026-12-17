@@ -18,7 +18,6 @@ public sealed class Plugin : IDalamudPlugin
 
     internal static readonly string[] Labels = ["Nameplates", "Target Ring", "Target Arrow"];
     internal static readonly string[] Bindings = ["NameplateControl.Names", "NameplateControl.Ring", "NameplateControl.Arrow"];
-    internal string[] Commands { get; set; } = ["/npcnames", "/npcring", "/npcarrow"];
 
     private readonly WindowSystem windows = new("NameplateControl");
     private readonly ControlWindow window;
@@ -61,7 +60,7 @@ public sealed class Plugin : IDalamudPlugin
             foreach (var feature in Features.All)
             {
                 var i = feature.Index();
-                aliases.Set(feature, Commands[i] ?? "", out errors[i], startup: true);
+                aliases.Set(feature, Configuration.Commands[i] ?? "", out errors[i], startup: true);
                 var entry = new HotkeyEntry(Bindings[i], Labels[i], default, () => Toggle(feature), true, HotkeyActivationMode.Pressed);
                 if (!hotkeys.RegisterHotkey(entry)) throw new InvalidOperationException($"Duplicate shortcut: {Bindings[i]}");
                 // Registration loads persisted options.
@@ -88,7 +87,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OpenSettings() => window.IsOpen = true;
 
-    internal string Command(Feature feature) => Commands[feature.Index()] ?? "";
+    internal string Command(Feature feature) => Configuration.Commands[feature.Index()] ?? "";
     internal string Error(Feature feature) => errors[feature.Index()];
     internal bool SettingsCommandAvailable => ownsSettings || ownsSettingsAlias;
 
@@ -104,8 +103,9 @@ public sealed class Plugin : IDalamudPlugin
         }
         if (!aliases.Set(feature, command, out errors[i])) return;
         string accepted = aliases.Get(feature);
-        if (accepted == Commands[i]) return;
-        Commands[i] = accepted;
+        if (accepted == Configuration.Commands[i]) return;
+        Configuration.Commands[i] = accepted;
+        Configuration.Save();
     }
 
     internal bool BlockGameTyping
