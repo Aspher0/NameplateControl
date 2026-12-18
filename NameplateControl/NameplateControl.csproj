@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
-        <Version>1.0.0.1</Version>
+        <Version>1.0.0.2</Version>
         <Description>Bind commands and shortcuts to nameplates, the target ring and the target arrow. Settings: /nameplatecontrol.</Description>
         <PackageProjectUrl>https://github.com/Aspher0/NameplateControl</PackageProjectUrl>
         <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
@@ -17,6 +17,12 @@
         <DebugType>none</DebugType>
     </PropertyGroup>
     
+    <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+        <ProjectReference>
+            <AdditionalProperties>Configuration=PluginPublicRelease;Platform=x64;NoireExcludeAutomation=true</AdditionalProperties>
+        </ProjectReference>
+    </ItemDefinitionGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\..\NoireLib\NoireLib.SourceGenerators\NoireLib.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
         <ProjectReference Include="..\..\NoireLib\NoireLib\NoireLib.csproj" />

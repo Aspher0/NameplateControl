@@ -5,11 +5,16 @@
   <Project Path="NameplateControl.Tests/NameplateControl.Tests.csproj" />
   <Folder Name="/NoireLib/">
     <Project Path="../NoireLib/NoireLib/NoireLib.csproj">
+      <BuildType Solution="Release|*" Project="PluginPublicRelease" />
       <Platform Project="x64" />
       <Build Solution="Debug|*" Project="false" />
     </Project>
-    <Project Path="../NoireLib/NoireLib.Client/NoireLib.Client.csproj" />
+    <Project Path="../NoireLib/NoireLib.Client/NoireLib.Client.csproj">
+      <BuildType Solution="Release|*" Project="PluginPublicRelease" />
+      <Platform Solution="Release|*" Project="x64" />
+    </Project>
     <Project Path="../NoireLib/NoireLib.SourceGenerators/NoireLib.SourceGenerators.csproj">
+      <BuildType Solution="Release|*" Project="PluginPublicRelease" />
       <Platform Project="x64" />
       <Build Solution="Debug|*" Project="false" />
     </Project>

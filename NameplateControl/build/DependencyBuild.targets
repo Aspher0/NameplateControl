@@ -6,8 +6,35 @@
   <Target Name="BuildScopedDependenciesInVisualStudio"
           BeforeTargets="ResolveProjectReferences"
           Condition="'$(NameplateDependencyRoot)' == '' and '$(BuildingInsideVisualStudio)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_NameplateReferenceConfiguration>$(Configuration)</_NameplateReferenceConfiguration>
+      <_NameplateReferenceConfiguration Condition="'$(Configuration)' == 'Release'">PluginPublicRelease</_NameplateReferenceConfiguration>
+    </PropertyGroup>
     <MSBuild Projects="@(ProjectReference)"
              Targets="Build"
-             Properties="Configuration=$(Configuration);Platform=$(Platform);BuildingInsideVisualStudio=false;BuildProjectReferences=true" />
+             Properties="Configuration=$(_NameplateReferenceConfiguration);Platform=$(Platform);BuildingInsideVisualStudio=false;BuildProjectReferences=true" />
+  </Target>
+  <Target Name="VerifyNameplatePublicDependencies" BeforeTargets="DefaultDalamudPackagerRelease"
+          Condition="'$(Configuration)' == 'Release' and '$(Use_DalamudPackager)' == 'true'">
+    <MSBuild Projects="$(MSBuildProjectDirectory)/../../NoireLib/NoireLib/NoireLib.csproj"
+             RemoveProperties="OutDir;OutputPath;BaseOutputPath;NameplateDependencyRoot;ArtifactsPath;UseArtifactsOutput;TargetDir;TargetPath"
+             Targets="GetTargetPath" Properties="Configuration=PluginPublicRelease;NoireExcludeAutomation=true;Platform=x64">
+      <Output TaskParameter="TargetOutputs" ItemName="_NameplatePublicLibrary" />
+    </MSBuild>
+    <PropertyGroup>
+      <_NameplatePublicDirectory>@(_NameplatePublicLibrary->'%(RootDir)%(Directory)')</_NameplatePublicDirectory>
+    </PropertyGroup>
+    <Error Condition="'$(_NameplatePublicDirectory)' == ''" Text="Cannot locate the NoireLib PluginPublicRelease output." />
+    <ItemGroup>
+      <_NameplateDependencyFile Include="NoireLib.dll;NoireLib.xml;NoireLib.Client.dll;NoireLib.Client.xml" />
+    </ItemGroup>
+    <GetFileHash Files="@(_NameplateDependencyFile->'$(_NameplatePublicDirectory)%(Identity)')" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_NameplatePublicHashes" />
+    </GetFileHash>
+    <GetFileHash Files="@(_NameplateDependencyFile->'$(TargetDir)%(Identity)')" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_NameplateOutputHashes" />
+    </GetFileHash>
+    <Error Condition="'@(_NameplatePublicHashes->'%(FileHash)')' != '@(_NameplateOutputHashes->'%(FileHash)')'"
+           Text="Refusing to package NoireLib binaries or XML that differ from PluginPublicRelease. Expected: @(_NameplatePublicHashes->'%(Filename)%(Extension)=%(FileHash)', ', '). Actual: @(_NameplateOutputHashes->'%(Filename)%(Extension)=%(FileHash)', ', ')." />
   </Target>
 </Project>

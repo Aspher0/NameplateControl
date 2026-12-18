@@ -3,7 +3,7 @@
         "Author": "Aspher0",
         "Name": "Nameplate Control",
         "InternalName": "NameplateControl",
-        "AssemblyVersion": "1.0.0.1",
+        "AssemblyVersion": "1.0.0.2",
         "Description": "Bind commands and shortcuts to nameplates, the target ring and the target arrow.",
         "ApplicableVersion": "any",
         "Tags": [
@@ -19,9 +19,9 @@
         "LoadPriority": 0,
         "Punchline": "Toggle nameplates and target indicators.",
         "IconUrl": "https://raw.githubusercontent.com/Aspher0/NameplateControl/main/Data/icon.png",
-        "DownloadLinkInstall": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.1/latest.zip",
-        "DownloadLinkTesting": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.1/latest.zip",
-        "DownloadLinkUpdate": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.1/latest.zip",
+        "DownloadLinkInstall": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.2/latest.zip",
+        "DownloadLinkTesting": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.2/latest.zip",
+        "DownloadLinkUpdate": "https://github.com/Aspher0/NameplateControl/releases/download/v1.0.0.2/latest.zip",
         "AcceptsFeedback": true
     }
 ]
